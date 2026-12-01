@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 export function AuthGate({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const publicPages = new Set(["/privacy", "/terms", "/refunds", "/cookies", "/support", "/ar"]);
-  if (publicPages.has(pathname) || pathname.startsWith("/share/")) return children;
+  if (publicPages.has(pathname) || pathname.startsWith("/share/") || pathname.startsWith("/apple-demo")) return children;
   return (
     <>
       <Show when="signed-out">

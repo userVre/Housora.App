@@ -1,0 +1,216 @@
+/* Apple Demo — isolated translation of Apple HIG + Liquid Glass to web. Scoped to .apple-demo only. */
+.apple-demo {
+  --abg: #f5f5f7;
+  --abg-2: #ffffff;
+  --alabel: #1d1d1f;
+  --asecond: #6e6e73;
+  --asep: rgba(0, 0, 0, 0.12);
+  --ablue: #0071e3;
+  --ablue-press: #0077ed;
+  --agreen: #34c759;
+  --ared: #ff3b30;
+  --aglass: rgba(255, 255, 255, 0.62);
+  --aglass-border: rgba(255, 255, 255, 0.6);
+  --acard-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  --aspring: cubic-bezier(0.32, 0.72, 0, 1);
+  --ar: 12px;
+  --ar-lg: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: var(--abg);
+  color: var(--alabel);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.apple-demo.dark-demo {
+  --abg: #000000;
+  --abg-2: #1c1c1e;
+  --alabel: #f5f5f7;
+  --asecond: #a1a1a6;
+  --asep: rgba(255, 255, 255, 0.16);
+  --aglass: rgba(28, 28, 30, 0.62);
+  --aglass-border: rgba(255, 255, 255, 0.14);
+  --acard-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Floating glass nav — Liquid Glass layer floats ABOVE content, never in content */
+.anav {
+  position: sticky;
+  top: 12px;
+  z-index: 50;
+  margin: 12px auto 0;
+  max-width: 1024px;
+  width: calc(100% - 24px);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--aglass);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid var(--aglass-border);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 0.5s var(--aspring), box-shadow 0.4s var(--aspring);
+}
+.anav.is-compact {
+  transform: scale(0.97);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.anav .alogo { font-weight: 700; font-size: 17px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+.anav nav { display: flex; gap: 4px; margin-left: 8px; }
+.anav nav a {
+  font-size: 13px; color: var(--asecond); padding: 8px 12px; border-radius: 999px; min-height: 36px;
+  display: inline-flex; align-items: center; transition: all 0.25s var(--aspring);
+}
+.anav nav a:hover { color: var(--alabel); background: rgba(120, 120, 128, 0.16); }
+.anav nav a.active { color: var(--alabel); background: rgba(120, 120, 128, 0.22); }
+.anav .aspacer { flex: 1; }
+
+/* Buttons — 44pt target, squircle-ish, spring press */
+.abtn {
+  appearance: none; border: 0; cursor: pointer;
+  min-height: 44px; padding: 0 22px;
+  border-radius: 999px;
+  font-size: 15px; font-weight: 500;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  transition: transform 0.3s var(--aspring), background 0.2s, box-shadow 0.3s var(--aspring), opacity 0.2s;
+  touch-action: manipulation; user-select: none;
+}
+.abtn:active { transform: scale(0.96); }
+.abtn-filled { background: var(--ablue); color: #fff; box-shadow: 0 4px 14px rgba(0, 113, 227, 0.35); }
+.abtn-filled:hover { background: var(--ablue-press); box-shadow: 0 6px 20px rgba(0, 113, 227, 0.45); }
+.abtn-tinted { background: rgba(0, 122, 255, 0.14); color: var(--ablue); }
+.dark-demo .abtn-tinted { background: rgba(0, 122, 255, 0.24); color: #0a84ff; }
+.abtn-gray { background: rgba(120, 120, 128, 0.18); color: var(--alabel); }
+.abtn-bordered { background: transparent; border: 1.5px solid var(--ablue); color: var(--ablue); }
+.abtn-destructive { background: var(--ared); color: #fff; }
+.abtn-sm { min-height: 36px; padding: 0 16px; font-size: 13px; }
+.abtn-lg { min-height: 52px; padding: 0 30px; font-size: 17px; }
+.abtn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+.alink { color: var(--ablue); font-size: 15px; display: inline-flex; align-items: center; gap: 4px; }
+.alink:hover { text-decoration: underline; }
+
+/* Hero — apple.com style */
+.ahero {
+  background: #000; color: #f5f5f7; text-align: center;
+  border-radius: 24px; margin: 16px auto; max-width: 1280px; width: calc(100% - 24px);
+  padding: 96px 24px 0; overflow: hidden; position: relative;
+}
+.ahero .aeyebrow { color: #86868b; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+.ahero h1 {
+  font-size: clamp(44px, 7vw, 84px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 700;
+  margin: 12px 0; animation: arise 0.9s var(--aspring) both;
+}
+.ahero p { color: #a1a1a6; font-size: clamp(16px, 2.4vw, 22px); max-width: 640px; margin: 0 auto; animation: arise 0.9s 0.1s var(--aspring) both; }
+.ahero .arow { display: flex; gap: 12px; justify-content: center; margin-top: 28px; flex-wrap: wrap; animation: arise 0.9s 0.2s var(--aspring) both; }
+.ahero-visual {
+  margin: 56px auto 0; max-width: 900px; height: 380px; border-radius: 22px 22px 0 0;
+  background: linear-gradient(135deg, #2d2d33, #0a0a0c 60%), radial-gradient(600px 300px at 50% 0%, rgba(0,122,255,0.5), transparent 70%);
+  border: 1px solid rgba(255,255,255,0.14); border-bottom: 0; position: relative; overflow: hidden;
+  animation: arise 1s 0.3s var(--aspring) both;
+}
+.ahero-visual::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(transparent 40%, rgba(0,0,0,0.5));
+}
+.aglass-chip {
+  position: absolute; z-index: 2; left: 50%; top: 38%; transform: translate(-50%, -50%);
+  display: flex; gap: 10px; padding: 10px 12px; border-radius: 999px;
+  background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35);
+  -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: 0 10px 34px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.5);
+  animation: afloat 5s ease-in-out infinite;
+}
+.aglass-chip span { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,0.85); color: #111; }
+@keyframes arise { from { opacity: 0; transform: translateY(26px) scale(0.99); } to { opacity: 1; transform: none; } }
+@keyframes afloat { 0%,100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, -58%); } }
+
+/* Product grid */
+.agrid { max-width: 1280px; margin: 16px auto; width: calc(100% - 24px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.acard {
+  background: var(--abg-2); border-radius: var(--ar-lg); padding: 56px 28px; text-align: center;
+  box-shadow: var(--acard-shadow); border: 1px solid var(--asep); overflow: hidden;
+  transition: transform 0.45s var(--aspring), box-shadow 0.45s var(--aspring);
+}
+.acard:hover { transform: translateY(-4px) scale(1.005); box-shadow: 0 18px 50px rgba(0,0,0,0.12); }
+.acard.dark { background: #000; color: #f5f5f7; border-color: rgba(255,255,255,0.1); }
+.acard h2 { font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.03em; margin: 8px 0; }
+.acard p { color: var(--asecond); margin: 0 0 18px; }
+.acard.dark p { color: #a1a1a6; }
+
+/* Lists — inset grouped */
+.alist { background: var(--abg-2); border-radius: 14px; border: 1px solid var(--asep); overflow: hidden; }
+.alist-row {
+  display: flex; align-items: center; gap: 12px; padding: 12px 16px; min-height: 56px;
+  border-bottom: 1px solid var(--asep); transition: background 0.2s;
+}
+.alist-row:last-child { border-bottom: 0; }
+.alist-row:hover { background: rgba(120,120,128,0.08); }
+.alist-row .aicon { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; color: #fff; flex-shrink: 0; }
+.alist-row b { font-size: 15px; font-weight: 500; display: block; }
+.alist-row small { color: var(--asecond); font-size: 13px; display: block; }
+.alist-row .chev { margin-left: auto; color: var(--asecond); }
+
+/* Toggle / slider / stepper / segmented */
+.atoggle { width: 51px; height: 31px; border-radius: 999px; border: 0; background: rgba(120,120,128,0.32); position: relative; transition: background 0.3s var(--aspring); flex-shrink: 0; }
+.atoggle::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%;
+  background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,0.25); transition: transform 0.35s var(--aspring);
+}
+.atoggle[aria-checked="true"] { background: var(--agreen); }
+.atoggle[aria-checked="true"]::after { transform: translateX(20px); }
+input[type="range"].aslider { width: 100%; accent-color: var(--ablue); height: 32px; }
+.astepper { display: inline-flex; align-items: center; border: 1px solid var(--asep); border-radius: 10px; overflow: hidden; background: var(--abg-2); }
+.astepper button { width: 44px; height: 36px; border: 0; background: transparent; color: var(--ablue); font-size: 20px; }
+.astepper button:active { background: rgba(120,120,128,0.18); }
+.astepper span { min-width: 44px; text-align: center; font-weight: 600; }
+.asegmented { display: inline-flex; padding: 3px; gap: 2px; background: rgba(120,120,128,0.2); border-radius: 10px; }
+.asegmented button { border: 0; background: transparent; padding: 8px 18px; border-radius: 7px; font-size: 13px; font-weight: 500; color: var(--alabel); min-height: 32px; transition: all 0.3s var(--aspring); }
+.asegmented button.active { background: var(--abg-2); box-shadow: 0 2px 8px rgba(0,0,0,0.14); font-weight: 600; }
+
+/* Floating tab bar */
+.atabbar {
+  position: sticky; bottom: 14px; z-index: 50; margin: 24px auto 0; width: fit-content;
+  display: flex; gap: 4px; padding: 8px; border-radius: 999px;
+  background: var(--aglass); border: 1px solid var(--aglass-border);
+  -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: 0 12px 34px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.4);
+  transition: transform 0.5s var(--aspring);
+}
+.atabbar button { border: 0; background: transparent; color: var(--asecond); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; font-weight: 600; padding: 8px 18px; border-radius: 999px; min-width: 72px; min-height: 52px; transition: all 0.35s var(--aspring); }
+.atabbar button.active { color: var(--ablue); background: rgba(0,122,255,0.12); transform: scale(1.04); }
+.atabbar svg { width: 22px; height: 22px; }
+
+/* Sheet */
+.asheet-scrim { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 90; display: grid; place-items: end center; padding: 16px; animation: afade 0.3s ease both; }
+.asheet {
+  width: 100%; max-width: 560px; background: var(--abg-2); color: var(--alabel); border-radius: 22px;
+  padding: 12px 20px 24px; box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+  animation: asheet 0.5s var(--aspring) both;
+  border: 1px solid var(--asep);
+}
+.asheet .agrab { width: 40px; height: 5px; border-radius: 999px; background: rgba(120,120,128,0.4); margin: 6px auto 14px; }
+@keyframes asheet { from { opacity: 0; transform: translateY(60px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes afade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Layout helpers */
+.awrap { max-width: 1024px; margin: 0 auto; padding: 32px 16px 120px; width: calc(100% - 0px); }
+.asection { margin-top: 40px; }
+.asection > h2 { font-size: 24px; letter-spacing: -0.02em; margin: 0 0 4px; }
+.asection > p { color: var(--asecond); margin: 0 0 16px; font-size: 15px; }
+.acomp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.apanel { background: var(--abg-2); border: 1px solid var(--asep); border-radius: 16px; padding: 20px; box-shadow: var(--acard-shadow); }
+.apanel h3 { margin: 0 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--asecond); }
+.arow-wrap { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.afooter { max-width: 1024px; margin: 0 auto; padding: 24px 16px 120px; color: var(--asecond); font-size: 12px; line-height: 1.6; border-top: 1px solid var(--asep); }
+.afooter nav { display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .agrid, .acomp-grid { grid-template-columns: 1fr; }
+  .anav nav { display: none; }
+  .ahero { padding-top: 64px; }
+  .ahero-visual { height: 260px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .apple-demo * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

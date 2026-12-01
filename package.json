@@ -39,5 +39,6 @@
   },
   "overrides": {
     "postcss": "8.5.23"
-  }
+  },
+  "packageManager": "pnpm@12.14.0"
 }
